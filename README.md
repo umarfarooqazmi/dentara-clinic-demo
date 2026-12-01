@@ -4,8 +4,8 @@ A static, production-ready showcase website for an Indian dental clinic (single 
 multi-branch). Built as a **pitch demo**: every piece of clinic content lives in one config
 file plus a few data files, so it can be rebranded for a new client in under an hour.
 
-- **Live site:** _added after deploy_ <!-- LIVE_URL -->
-- **Repository:** _added after push_ <!-- REPO_URL -->
+- **Live site:** https://dentara-clinic-demo.vercel.app
+- **Repository:** https://github.com/umarfarooqazmi/dentara-clinic-demo (pushes to `main` auto-deploy on Vercel)
 
 > ⚠ **Demo content.** DENTARA, its dentists, registration numbers, statistics, insurance
 > partners and testimonials are fictional sample content. Demo phone/WhatsApp numbers use an
