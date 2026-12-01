@@ -1,0 +1,521 @@
+/* =====================================================================
+ *  TREATMENTS
+ *  - `slug` becomes the URL: /treatments/<slug>
+ *  - Image path: /public/images/treatments/<file>.webp (replace by filename)
+ *  - Remove `startingPrice` to hide the price for one treatment, or turn
+ *    off `features.showPrices` in site.config.ts to hide all prices.
+ *  - Demo prices are indicative sample values for Mumbai (INR).
+ * ===================================================================== */
+
+import type { Treatment, TreatmentCategory } from '../config/types'
+
+export const treatmentCategories: { id: TreatmentCategory; label: string }[] = [
+  { id: 'general', label: 'General' },
+  { id: 'cosmetic', label: 'Cosmetic' },
+  { id: 'orthodontics', label: 'Orthodontics' },
+  { id: 'implants', label: 'Implants' },
+  { id: 'root-canal', label: 'Root Canal' },
+  { id: 'kids', label: 'Kids' },
+  { id: 'gum-care', label: 'Gum Care' },
+  { id: 'oral-surgery', label: 'Oral Surgery' },
+]
+
+export const treatments: Treatment[] = [
+  {
+    slug: 'check-up-and-cleaning',
+    name: 'Check-up & Cleaning',
+    category: 'general',
+    featured: true,
+    shortDescription: 'A thorough examination, digital X-rays where needed, and professional scaling and polishing.',
+    fullDescription: [
+      'A routine check-up is the simplest way to catch problems while they are small, quick and inexpensive to treat. Your dentist examines your teeth, gums, bite and the soft tissues of your mouth, and takes low-dose digital X-rays only if they are clinically needed.',
+      'Professional cleaning (scaling and polishing) removes hardened plaque — called tartar or calculus — that a toothbrush cannot remove at home. This helps keep gums healthy and reduces staining.',
+    ],
+    whoItsFor: [
+      'Everyone, ideally every six months',
+      'People with bleeding gums or bad breath',
+      'Anyone who has not seen a dentist in over a year',
+      'Before starting braces, aligners or whitening',
+    ],
+    steps: [
+      { title: 'Conversation', description: 'We note your medical history, medicines and any concerns you have.' },
+      { title: 'Examination', description: 'Teeth, gums, bite and soft tissues are checked; X-rays are taken only if needed.' },
+      { title: 'Scaling', description: 'An ultrasonic scaler gently removes tartar above and just below the gum line.' },
+      { title: 'Polishing', description: 'Teeth are polished to remove surface stains and smooth the enamel.' },
+      { title: 'Plan & advice', description: 'You receive a written summary and, if needed, a treatment plan with estimates.' },
+    ],
+    duration: '30–45 minutes',
+    visits: '1 visit',
+    comfort:
+      'Most people find a check-up comfortable. Scaling can feel a little sensitive if there is a lot of tartar or the gums are inflamed — we can use a numbing gel and take breaks whenever you raise a hand.',
+    aftercare: [
+      'Mild sensitivity for a day or two is normal.',
+      'Brush twice daily with a soft brush and fluoride toothpaste.',
+      'Clean between teeth daily with floss or interdental brushes.',
+      'Book your next check-up in six months.',
+    ],
+    startingPrice: 1500,
+    priceNote: 'Consultation, scaling & polishing',
+    faqs: [
+      { q: 'Does cleaning weaken teeth or create gaps?', a: 'No. Scaling removes tartar, not tooth. Sometimes small gaps that were filled with tartar become visible once it is removed — these were already there.' },
+      { q: 'How often should I get my teeth cleaned?', a: 'For most people every six months. People with gum disease may need cleaning every three to four months.' },
+      { q: 'Are X-rays safe?', a: 'Digital RVG X-rays use a very low dose of radiation. We only take them when they will change a decision, and we use a protective lead apron.' },
+    ],
+    image: '/images/treatments/check-up-and-cleaning.webp',
+    imageAlt: 'A dental mirror held in front of a dental chair',
+    related: ['tooth-coloured-fillings', 'gum-treatment', 'teeth-whitening'],
+  },
+  {
+    slug: 'tooth-coloured-fillings',
+    name: 'Tooth-coloured Fillings',
+    category: 'general',
+    shortDescription: 'Composite fillings that repair cavities and small chips while matching the shade of your teeth.',
+    fullDescription: [
+      'When decay is caught early, the damaged part of the tooth can be removed and replaced with a tooth-coloured composite resin. The material bonds to the tooth, so less healthy tooth structure needs to be removed than with older silver fillings.',
+      'Composite fillings are also used to repair small chips and close minor gaps.',
+    ],
+    whoItsFor: [
+      'Small to medium cavities',
+      'Chipped or worn tooth edges',
+      'Replacing old, leaking or dark fillings',
+    ],
+    steps: [
+      { title: 'Diagnosis', description: 'The cavity is confirmed by examination and, if needed, an X-ray.' },
+      { title: 'Numbing', description: 'Local anaesthesia is given if the cavity is deep or sensitive.' },
+      { title: 'Cleaning the cavity', description: 'Decayed tooth is removed and the cavity is disinfected.' },
+      { title: 'Layering & curing', description: 'Composite is placed in thin layers and hardened with a blue light.' },
+      { title: 'Shaping & polishing', description: 'The filling is shaped to your bite and polished.' },
+    ],
+    duration: '30–60 minutes per tooth',
+    visits: '1 visit',
+    comfort:
+      'With local anaesthesia, you should feel pressure and vibration but not sharp pain. Very small fillings sometimes do not need an injection at all.',
+    aftercare: [
+      'Wait until numbness wears off before eating, so you do not bite your cheek.',
+      'Some sensitivity to cold for a few days is common.',
+      'If your bite feels high, call us — a quick adjustment fixes it.',
+    ],
+    startingPrice: 1200,
+    priceNote: 'Per tooth, depending on size',
+    faqs: [
+      { q: 'How long do composite fillings last?', a: 'Typically several years, depending on the size of the filling, your bite and your oral hygiene. Regular check-ups help us spot wear early.' },
+      { q: 'Should I replace my old silver fillings?', a: 'Only if they are broken, leaking or decayed underneath. We do not replace sound fillings for cosmetic reasons without discussing the pros and cons.' },
+    ],
+    image: '/images/treatments/tooth-coloured-fillings.webp',
+    imageAlt: 'Dental hand instruments laid out on a grey surface',
+    related: ['check-up-and-cleaning', 'root-canal-treatment', 'crowns-and-bridges'],
+  },
+  {
+    slug: 'root-canal-treatment',
+    name: 'Root Canal Treatment',
+    category: 'root-canal',
+    featured: true,
+    shortDescription: 'Saves an infected or badly decayed tooth by cleaning and sealing the canals inside it.',
+    fullDescription: [
+      'Inside every tooth is a soft tissue called the pulp. When deep decay, a crack or an injury lets bacteria reach the pulp, it becomes inflamed or infected — often causing pain, sensitivity or swelling.',
+      'Root canal treatment removes the infected pulp, cleans and shapes the canals with rotary instruments, and seals them. The tooth is then usually protected with a crown. A treated tooth can function for many years.',
+    ],
+    whoItsFor: [
+      'Lingering pain to hot or cold',
+      'Pain on biting or a throbbing toothache',
+      'A gum boil or swelling near a tooth',
+      'Deep decay or a cracked tooth',
+    ],
+    steps: [
+      { title: 'Diagnosis & X-ray', description: 'Tests and a digital X-ray confirm whether the pulp can be saved or needs treatment.' },
+      { title: 'Anaesthesia & isolation', description: 'The tooth is numbed and isolated with a rubber dam to keep it clean and dry.' },
+      { title: 'Cleaning & shaping', description: 'Infected pulp is removed; rotary files clean and shape each canal.' },
+      { title: 'Disinfection & sealing', description: 'Canals are irrigated, dried and sealed with a biocompatible material.' },
+      { title: 'Crown', description: 'A crown is usually placed to protect the tooth from fracture.' },
+    ],
+    duration: '45–90 minutes per sitting',
+    visits: '1–3 visits (+ crown)',
+    comfort:
+      'Root canal treatment has a reputation it no longer deserves. Under local anaesthesia most patients say it feels similar to a filling. It is normal for the tooth to feel tender for a few days afterwards; simple painkillers usually help. If the tooth is very inflamed, we may take an extra step to make sure it is fully numb.',
+    aftercare: [
+      'Avoid chewing hard food on the tooth until the crown is placed.',
+      'Take any prescribed medicines exactly as advised.',
+      'Mild tenderness for 2–4 days is normal; call us if swelling increases.',
+      'Get the crown done on time — an uncrowned tooth can crack.',
+    ],
+    startingPrice: 5500,
+    priceNote: 'Per tooth, crown charged separately',
+    faqs: [
+      { q: 'Is it better to just remove the tooth?', a: 'Keeping your natural tooth is usually the better long-term option. Replacing an extracted tooth with an implant or bridge costs more and takes longer. We explain both options honestly.' },
+      { q: 'Can a root canal be done in one visit?', a: 'Often, yes — if there is no active swelling or severe infection. Some cases need two or three sittings for the infection to settle.' },
+      { q: 'Why do I need a crown after a root canal?', a: 'Back teeth that have had a root canal are more brittle. A crown protects them from cracking under chewing forces.' },
+    ],
+    image: '/images/treatments/root-canal-treatment.webp',
+    imageAlt: 'Dental handpieces resting on a treatment unit',
+    related: ['crowns-and-bridges', 'tooth-coloured-fillings', 'dental-implants'],
+  },
+  {
+    slug: 'dental-implants',
+    name: 'Dental Implants',
+    category: 'implants',
+    featured: true,
+    shortDescription: 'A titanium root and a custom crown to replace missing teeth — fixed, stable and natural-looking.',
+    fullDescription: [
+      'A dental implant is a small titanium post placed in the jawbone where a tooth is missing. Over a few months the bone bonds to the implant, which then supports a crown, bridge or denture.',
+      'Implants do not depend on neighbouring teeth for support, so healthy teeth are not trimmed. Suitability depends on your bone, gum health and general health, which we assess with a careful examination and 3D imaging where needed.',
+    ],
+    whoItsFor: [
+      'One or more missing teeth',
+      'Loose or uncomfortable dentures',
+      'People who prefer not to have neighbouring teeth trimmed for a bridge',
+    ],
+    steps: [
+      { title: 'Assessment & 3D scan', description: 'We check bone volume, gum health and medical history, and plan the implant position.' },
+      { title: 'Implant placement', description: 'Under local anaesthesia the implant is placed in a short, planned procedure.' },
+      { title: 'Healing', description: 'The bone bonds to the implant over roughly 2–4 months.' },
+      { title: 'Impression', description: 'A digital scan is taken to make a precisely fitting crown.' },
+      { title: 'Crown fitting', description: 'The final crown is attached and your bite is adjusted.' },
+    ],
+    duration: '60–90 minutes for placement',
+    visits: '3–5 visits over 3–5 months',
+    comfort:
+      'Implant placement is done under local anaesthesia and is usually less uncomfortable than people expect — many compare it to having a tooth removed. Some swelling and soreness for a few days is common and managed with prescribed medicines.',
+    aftercare: [
+      'Use cold compresses on the first day to limit swelling.',
+      'Eat soft food and avoid chewing on the implant side during healing.',
+      'Keep the area clean as instructed; avoid smoking, which affects healing.',
+      'Attend review visits and clean around the implant crown daily.',
+    ],
+    startingPrice: 30000,
+    priceNote: 'Per implant incl. crown; bone grafting extra if needed',
+    faqs: [
+      { q: 'Am I too old for implants?', a: 'Age alone is rarely a barrier. What matters more is your general health, bone quality and whether conditions such as diabetes are well controlled.' },
+      { q: 'How long do implants last?', a: 'With good oral hygiene and regular check-ups, implants can last many years. Like natural teeth, they can be affected by gum disease, so daily cleaning matters.' },
+      { q: 'Do I need bone grafting?', a: 'Only if there is not enough bone to hold the implant securely. Your scan will show this and we will discuss it before treatment.' },
+    ],
+    image: '/images/treatments/dental-implants.webp',
+    imageAlt: 'Dental model showing an implant beside natural teeth',
+    related: ['crowns-and-bridges', 'dentures', 'root-canal-treatment'],
+  },
+  {
+    slug: 'clear-aligners',
+    name: 'Clear Aligners',
+    category: 'orthodontics',
+    featured: true,
+    shortDescription: 'A series of nearly invisible, removable trays that gradually straighten teeth.',
+    fullDescription: [
+      'Clear aligners are custom-made transparent trays that move teeth in small, planned steps. Each set is worn for about one to two weeks before moving to the next.',
+      'Because they are removable, you can eat normally and brush and floss as usual. Aligners work well for many mild to moderate cases; more complex bites may be better treated with braces. Your orthodontist will advise honestly which suits you.',
+    ],
+    whoItsFor: [
+      'Mild to moderate crowding or spacing',
+      'Teens and adults who prefer a discreet option',
+      'Relapse after previous braces',
+    ],
+    steps: [
+      { title: 'Consultation', description: 'An orthodontist checks your teeth, bite and gums and discusses goals.' },
+      { title: 'Digital scan', description: 'An intraoral scanner creates a 3D model — no messy impressions.' },
+      { title: 'Treatment plan', description: 'You review a simulation of planned tooth movement before approving.' },
+      { title: 'Aligner series', description: 'You wear each set 20–22 hours a day and visit every 6–8 weeks.' },
+      { title: 'Retainers', description: 'Retainers keep teeth in their new position after treatment.' },
+    ],
+    duration: '6–18 months typically',
+    visits: 'Reviews every 6–8 weeks',
+    comfort:
+      'Aligners are not painful, but each new set can feel tight for a day or two as teeth begin to move. This is a sign they are working and usually settles quickly.',
+    aftercare: [
+      'Wear aligners 20–22 hours a day; remove only to eat and brush.',
+      'Brush before putting aligners back in.',
+      'Clean aligners daily with cool water — never hot water.',
+      'Wear retainers as advised after treatment.',
+    ],
+    startingPrice: 90000,
+    priceNote: 'Full treatment, depends on case complexity',
+    faqs: [
+      { q: 'Are aligners better than braces?', a: 'Neither is better for everyone. Aligners are discreet and removable; braces handle some complex movements more predictably. See our guide “Braces vs aligners”.' },
+      { q: 'Will aligners affect my speech?', a: 'Some people notice a slight lisp for the first few days. It usually disappears as your tongue gets used to the trays.' },
+    ],
+    image: '/images/treatments/clear-aligners.webp',
+    imageAlt: 'A transparent clear aligner tray on a white background',
+    related: ['braces', 'teeth-whitening', 'check-up-and-cleaning'],
+  },
+  {
+    slug: 'braces',
+    name: 'Metal & Ceramic Braces',
+    category: 'orthodontics',
+    shortDescription: 'Fixed brackets and wires to correct crowding, spacing and bite problems.',
+    fullDescription: [
+      'Braces use small brackets bonded to the teeth and a wire that applies gentle, continuous pressure. They are reliable for a wide range of problems, from crowded teeth to more complex bite corrections.',
+      'Ceramic (tooth-coloured) brackets are a more discreet option. Your orthodontist will help you choose.',
+    ],
+    whoItsFor: [
+      'Children from around 11–12 years and adults',
+      'Moderate to severe crowding or spacing',
+      'Overbite, underbite and crossbite correction',
+    ],
+    steps: [
+      { title: 'Records', description: 'Photos, X-rays and scans help plan your treatment.' },
+      { title: 'Bonding', description: 'Brackets are bonded to teeth and the first wire is placed.' },
+      { title: 'Adjustments', description: 'Wires are changed or adjusted every 4–6 weeks.' },
+      { title: 'Debonding', description: 'Brackets are removed and teeth are polished.' },
+      { title: 'Retention', description: 'Retainers hold the result in place.' },
+    ],
+    duration: '12–24 months typically',
+    visits: 'Every 4–6 weeks',
+    comfort:
+      'Placing braces does not hurt. Teeth often feel sore for a few days after placement and after adjustments; soft food and simple painkillers help. Orthodontic wax can cushion any rubbing on the cheeks.',
+    aftercare: [
+      'Avoid hard and sticky foods that can break brackets.',
+      'Brush carefully around each bracket; use an interdental brush.',
+      'Contact us if a bracket comes loose or a wire pokes.',
+    ],
+    startingPrice: 35000,
+    priceNote: 'Metal braces, full treatment',
+    faqs: [
+      { q: 'Am I too old for braces?', a: 'No. Adults can have orthodontic treatment as long as their gums and bone are healthy.' },
+      { q: 'How long will I need retainers?', a: 'Teeth can drift throughout life, so long-term part-time retainer wear is usually recommended.' },
+    ],
+    image: '/images/treatments/braces.webp',
+    imageAlt: 'Dental model of teeth fitted with orthodontic braces',
+    related: ['clear-aligners', 'check-up-and-cleaning', 'kids-dentistry'],
+  },
+  {
+    slug: 'crowns-and-bridges',
+    name: 'Crowns & Bridges',
+    category: 'cosmetic',
+    shortDescription: 'Custom caps that protect weak teeth, and fixed bridges that replace missing ones.',
+    fullDescription: [
+      'A crown covers a tooth that is badly broken, heavily filled or root canal treated, restoring its strength and shape. A bridge replaces one or more missing teeth by joining an artificial tooth to crowns on the neighbouring teeth.',
+      'We offer metal-ceramic, full ceramic and zirconia options and will explain the strengths, appearance and cost of each.',
+    ],
+    whoItsFor: [
+      'Teeth after root canal treatment',
+      'Cracked, broken or heavily filled teeth',
+      'Replacing a missing tooth when implants are not suitable',
+    ],
+    steps: [
+      { title: 'Preparation', description: 'The tooth is numbed and reshaped to make room for the crown.' },
+      { title: 'Digital scan', description: 'A precise scan or impression is taken; shade is matched.' },
+      { title: 'Temporary crown', description: 'A temporary crown protects the tooth while the lab makes yours.' },
+      { title: 'Fitting', description: 'The final crown or bridge is checked, adjusted and cemented.' },
+    ],
+    duration: '45–60 minutes per visit',
+    visits: '2 visits, about 5–7 days apart',
+    comfort:
+      'Tooth preparation is done under local anaesthesia. You may feel mild sensitivity with the temporary crown, which settles once the final crown is fitted.',
+    aftercare: [
+      'Avoid sticky food with a temporary crown.',
+      'Brush and floss around crowns as you would natural teeth.',
+      'Use a floss threader or interdental brush under bridges.',
+    ],
+    startingPrice: 6000,
+    priceNote: 'Per crown, metal-ceramic',
+    faqs: [
+      { q: 'Which crown material is best?', a: 'It depends on the tooth, your bite and appearance goals. Zirconia is very strong; full ceramic looks most natural at the front; metal-ceramic is a cost-effective option.' },
+    ],
+    image: '/images/treatments/crowns-and-bridges.webp',
+    imageAlt: 'A dental model with a row of artificial teeth',
+    related: ['root-canal-treatment', 'dental-implants', 'teeth-whitening'],
+  },
+  {
+    slug: 'teeth-whitening',
+    name: 'Teeth Whitening',
+    category: 'cosmetic',
+    shortDescription: 'Supervised in-clinic or take-home whitening to lighten natural tooth shade safely.',
+    fullDescription: [
+      'Professional whitening uses carefully controlled whitening gels to lighten the natural colour of teeth. It is done after a check-up and cleaning, so that we can rule out decay or gum problems first.',
+      'Whitening does not change the colour of crowns or fillings, and results vary from person to person — we will set realistic expectations before you begin.',
+    ],
+    whoItsFor: [
+      'Yellowing or staining from tea, coffee or age',
+      'Healthy teeth and gums',
+      'Adults (not recommended during pregnancy)',
+    ],
+    steps: [
+      { title: 'Check-up & cleaning', description: 'We confirm your teeth and gums are healthy and record your current shade.' },
+      { title: 'Protection', description: 'Gums and lips are protected before gel is applied.' },
+      { title: 'Whitening', description: 'Whitening gel is applied in timed sessions, or trays are made for home use.' },
+      { title: 'Review', description: 'Shade is checked and maintenance advice is given.' },
+    ],
+    duration: '60–90 minutes in clinic',
+    visits: '1–2 visits',
+    comfort:
+      'Whitening is not painful, but temporary sensitivity is common for a day or two. We use desensitising products to reduce it.',
+    aftercare: [
+      'Avoid strongly coloured food and drinks (tea, coffee, turmeric) for 48 hours.',
+      'Use a sensitivity toothpaste if advised.',
+      'Results fade gradually; touch-ups can be done later.',
+    ],
+    startingPrice: 8000,
+    priceNote: 'In-clinic session',
+    faqs: [
+      { q: 'Does whitening damage enamel?', a: 'Professionally supervised whitening, used as directed, does not damage healthy enamel. Over-the-counter products used excessively can cause problems.' },
+      { q: 'How white will my teeth get?', a: 'It varies. Natural tooth colour, the cause of staining and age all affect results. We show you a realistic shade target beforehand.' },
+    ],
+    image: '/images/treatments/teeth-whitening.webp',
+    imageAlt: 'A soft-bristled toothbrush on a pale green background',
+    related: ['check-up-and-cleaning', 'clear-aligners', 'crowns-and-bridges'],
+  },
+  {
+    slug: 'gum-treatment',
+    name: 'Gum Treatment',
+    category: 'gum-care',
+    shortDescription: 'Deep cleaning and ongoing care for bleeding, receding or swollen gums.',
+    fullDescription: [
+      'Gum disease (gingivitis and periodontitis) is very common and often painless in the early stages. Signs include bleeding when brushing, bad breath, swollen gums and teeth that feel loose.',
+      'Treatment usually starts with deep cleaning below the gum line (root planing) and improved home care. More advanced cases may need specialist gum treatment.',
+    ],
+    whoItsFor: [
+      'Bleeding gums when brushing or flossing',
+      'Persistent bad breath',
+      'Receding gums or loose teeth',
+      'People with diabetes, who are at higher risk',
+    ],
+    steps: [
+      { title: 'Gum charting', description: 'We measure gum pockets around each tooth and take X-rays.' },
+      { title: 'Deep cleaning', description: 'Under local anaesthesia, tartar is removed from root surfaces.' },
+      { title: 'Home care plan', description: 'You receive a simple, personalised cleaning routine.' },
+      { title: 'Review', description: 'Gums are re-measured after 6–8 weeks to check healing.' },
+    ],
+    duration: '45–60 minutes per session',
+    visits: '2–4 visits',
+    comfort:
+      'Deep cleaning is done with local anaesthesia so you stay comfortable. Gums may feel tender and teeth slightly sensitive for a few days afterwards.',
+    aftercare: [
+      'Rinse with warm salt water for the first few days.',
+      'Continue gentle brushing even if gums bleed a little — bleeding reduces as gums heal.',
+      'Attend maintenance cleanings every 3–4 months.',
+    ],
+    startingPrice: 3500,
+    priceNote: 'Per quadrant for deep cleaning',
+    faqs: [
+      { q: 'Is gum disease reversible?', a: 'Early gum disease (gingivitis) is usually reversible with cleaning and good home care. Advanced periodontitis can be controlled, but lost bone does not fully grow back.' },
+    ],
+    image: '/images/treatments/gum-treatment.webp',
+    imageAlt: 'Two bamboo toothbrushes in a glass jar',
+    related: ['check-up-and-cleaning', 'dental-implants', 'tooth-coloured-fillings'],
+  },
+  {
+    slug: 'wisdom-tooth-removal',
+    name: 'Wisdom Tooth Removal',
+    category: 'oral-surgery',
+    shortDescription: 'Careful assessment and removal of painful, impacted or decayed wisdom teeth.',
+    fullDescription: [
+      'Wisdom teeth (third molars) often do not have enough room to come through properly. They can become stuck (impacted), cause repeated gum infections, or damage the tooth in front.',
+      'Not every wisdom tooth needs removal. We take an X-ray, explain what we see and recommend removal only when the benefits outweigh the risks.',
+    ],
+    whoItsFor: [
+      'Repeated pain or swelling at the back of the mouth',
+      'Impacted or partially erupted wisdom teeth',
+      'Decay in a wisdom tooth or the tooth in front',
+    ],
+    steps: [
+      { title: 'X-ray assessment', description: 'An X-ray shows the position of the tooth and nearby nerves.' },
+      { title: 'Anaesthesia', description: 'The area is fully numbed with local anaesthesia.' },
+      { title: 'Removal', description: 'The tooth is removed, sometimes in sections for a gentler procedure.' },
+      { title: 'Stitches & instructions', description: 'Dissolving stitches may be placed; you receive written aftercare.' },
+    ],
+    duration: '30–60 minutes',
+    visits: '1 visit + review',
+    comfort:
+      'You should feel pressure but not pain during the procedure. Swelling and stiffness typically peak at 2–3 days and improve over a week. We prescribe medicines to keep you comfortable and are available if you have concerns.',
+    aftercare: [
+      'Bite on gauze for 30–45 minutes; do not rinse or spit forcefully on day one.',
+      'Eat soft, cool food and avoid using a straw for a few days.',
+      'Use cold packs on the first day, then warm salt-water rinses from day two.',
+      'Avoid smoking, which increases the risk of a painful “dry socket”.',
+    ],
+    startingPrice: 4000,
+    priceNote: 'Simple removal; surgical removal from ₹7,000',
+    faqs: [
+      { q: 'Should I remove wisdom teeth that are not causing problems?', a: 'Not always. Healthy, well-positioned wisdom teeth that you can clean can often be left alone and monitored.' },
+      { q: 'How much time off will I need?', a: 'Most people take one to two days off work or college after a surgical removal.' },
+    ],
+    image: '/images/treatments/wisdom-tooth-removal.webp',
+    imageAlt: 'A dentist reviewing dental X-ray images on a light box',
+    related: ['root-canal-treatment', 'check-up-and-cleaning', 'gum-treatment'],
+  },
+  {
+    slug: 'kids-dentistry',
+    name: 'Children’s Dentistry',
+    category: 'kids',
+    kids: true,
+    featured: true,
+    shortDescription: 'Gentle check-ups, fluoride, sealants and fillings for children — at a pace they are comfortable with.',
+    fullDescription: [
+      'A child’s first dental visit should ideally happen by their first birthday or when the first tooth appears. Early visits build familiarity and help us prevent decay before it starts.',
+      'We use a “tell–show–do” approach: we explain each step, show the instrument, then begin — so children know what to expect.',
+    ],
+    whoItsFor: [
+      'Children from their first tooth to 14 years',
+      'Preventive care: fluoride and pit-and-fissure sealants',
+      'Treating cavities in milk teeth',
+      'Habit advice: thumb sucking, night-time bottle feeding',
+    ],
+    steps: [
+      { title: 'Getting comfortable', description: 'A short, friendly introduction to the chair, light and instruments.' },
+      { title: 'Check-up', description: 'Teeth, gums and growth are checked; X-rays only if needed.' },
+      { title: 'Prevention', description: 'Fluoride varnish and sealants protect teeth from decay.' },
+      { title: 'Advice for parents', description: 'Brushing, diet and habit guidance tailored to your child’s age.' },
+    ],
+    duration: '20–40 minutes',
+    visits: 'Every 6 months',
+    comfort:
+      'We keep visits short and calm, and never rush a nervous child. If treatment is needed, we use child-appropriate local anaesthesia and plenty of encouragement.',
+    aftercare: [
+      'Supervise brushing until about age 7–8.',
+      'Use a rice-grain smear of fluoride toothpaste under 3, a pea-sized amount after.',
+      'Limit sugary snacks and drinks between meals.',
+    ],
+    startingPrice: 800,
+    priceNote: 'Child consultation & fluoride',
+    faqs: [
+      { q: 'Do milk teeth really need fillings? They fall out anyway.', a: 'Yes. Some milk teeth stay until age 11–12. Untreated decay can cause pain, infection and affect the adult teeth developing underneath.' },
+      { q: 'Can I stay with my child?', a: 'Of course. Parents are welcome in the treatment room.' },
+    ],
+    image: '/images/treatments/kids-dentistry.webp',
+    imageAlt: 'Colourful toothbrushes standing in a mug',
+    related: ['check-up-and-cleaning', 'braces', 'tooth-coloured-fillings'],
+  },
+  {
+    slug: 'dentures',
+    name: 'Complete & Partial Dentures',
+    category: 'implants',
+    shortDescription: 'Removable replacement teeth, including implant-supported options for better stability.',
+    fullDescription: [
+      'Dentures replace missing teeth and the surrounding gum. A complete denture replaces all teeth in a jaw; a partial denture fills gaps between remaining natural teeth.',
+      'For people who struggle with loose lower dentures, two or more implants can be used to clip the denture securely in place.',
+    ],
+    whoItsFor: [
+      'Several or all teeth missing',
+      'People for whom implants are not suitable or affordable',
+      'Existing denture wearers with loose or worn dentures',
+    ],
+    steps: [
+      { title: 'Impressions', description: 'Accurate impressions of your gums and remaining teeth.' },
+      { title: 'Bite record', description: 'We record how your jaws meet and choose tooth shape and shade.' },
+      { title: 'Try-in', description: 'You see and feel a wax trial before the final denture is made.' },
+      { title: 'Fitting', description: 'The denture is fitted and adjusted for comfort.' },
+      { title: 'Review', description: 'Small adjustments in the first weeks to remove sore spots.' },
+    ],
+    duration: '30–45 minutes per visit',
+    visits: '4–5 visits',
+    comfort:
+      'Making dentures is painless. New dentures take a few weeks to get used to; sore spots are common at first and are easily adjusted.',
+    aftercare: [
+      'Remove and clean dentures daily; rest your gums overnight.',
+      'Store dentures in water so they do not warp.',
+      'Have them checked yearly — gums change shape over time.',
+    ],
+    startingPrice: 15000,
+    priceNote: 'Per arch, acrylic complete denture',
+    faqs: [
+      { q: 'Will I be able to eat normally?', a: 'Most people adapt within a few weeks. Start with soft food cut into small pieces, then progress gradually.' },
+    ],
+    image: '/images/treatments/dentures.webp',
+    imageAlt: 'A full denture model on a light blue surface',
+    related: ['dental-implants', 'crowns-and-bridges', 'check-up-and-cleaning'],
+  },
+]
+
+export const consultation = {
+  label: 'Consultation',
+  description: 'Examination by a dentist, discussion of your concerns and a written treatment plan with estimate.',
+  price: 500,
+  note: 'X-rays, if required, are charged separately (from ₹300 per RVG).',
+}

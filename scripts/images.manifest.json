@@ -1,0 +1,258 @@
+{
+  "_comment": "Source photos (Unsplash License). `id` is the images.unsplash.com photo id; `page` is the photo page. Run: node scripts/process-images.mjs <dir-with-original-jpgs>",
+  "images": [
+    {
+      "out": "hero/hero-clinic.webp",
+      "w": 1400,
+      "h": 1750,
+      "id": "1728342057953-94bfad8f0e7e",
+      "page": "https://unsplash.com/photos/44jaETSVX2I",
+      "author": "Katarzyna Zygnerska",
+      "position": "centre"
+    },
+    {
+      "out": "hero/hero-detail.webp",
+      "w": 800,
+      "h": 800,
+      "id": "1606811856475-5e6fcdc6e509",
+      "page": "https://unsplash.com/photos/ux18C551ghI",
+      "author": "Caroline LM"
+    },
+    {
+      "out": "hero/og-image.jpg",
+      "w": 1200,
+      "h": 630,
+      "id": "1704455306251-b4634215d98f",
+      "page": "https://unsplash.com/photos/Fdku_oMrDvk",
+      "author": "Kari Bjorn Photography"
+    },
+    {
+      "out": "treatments/check-up-and-cleaning.webp",
+      "w": 1200,
+      "h": 900,
+      "id": "1698749778813-ad5f2814e50f",
+      "page": "https://unsplash.com/photos/rubu_NvklJE",
+      "author": "Katarzyna Zygnerska"
+    },
+    {
+      "out": "treatments/tooth-coloured-fillings.webp",
+      "w": 1200,
+      "h": 900,
+      "id": "1643660527095-bfb19b49994a",
+      "page": "https://unsplash.com/photos/t3Z9mIBv-kY",
+      "author": "Ozkan Guner"
+    },
+    {
+      "out": "treatments/root-canal-treatment.webp",
+      "w": 1200,
+      "h": 900,
+      "id": "1642844744022-d76a9af3711a",
+      "page": "https://unsplash.com/photos/8YUH8Jne5S0",
+      "author": "Ozkan Guner"
+    },
+    {
+      "out": "treatments/dental-implants.webp",
+      "w": 1200,
+      "h": 900,
+      "id": "1593022356769-11f762e25ed9",
+      "page": "https://unsplash.com/photos/W9YEY6G8LVM",
+      "author": "Jonathan Borba"
+    },
+    {
+      "out": "treatments/clear-aligners.webp",
+      "w": 1200,
+      "h": 900,
+      "id": "1590062033099-a43ac5f82979",
+      "page": "https://unsplash.com/photos/irPpXQF5bSI",
+      "author": "Geniova Technologies"
+    },
+    {
+      "out": "treatments/braces.webp",
+      "w": 1200,
+      "h": 900,
+      "id": "1684607632829-1e5bf4f21dab",
+      "page": "https://unsplash.com/photos/f6a2ZaBytUM",
+      "author": "Shedrack Salami"
+    },
+    {
+      "out": "treatments/crowns-and-bridges.webp",
+      "w": 1200,
+      "h": 900,
+      "id": "1643662173390-74350a5f6e98",
+      "page": "https://unsplash.com/photos/qkx-vLxgF8Y",
+      "author": "Ozkan Guner"
+    },
+    {
+      "out": "treatments/teeth-whitening.webp",
+      "w": 1200,
+      "h": 900,
+      "id": "1532120308961-b163b7ae0791",
+      "page": "https://unsplash.com/photos/a4MRm2Zbj2E",
+      "author": "Pawel Czerwinski",
+      "position": "top"
+    },
+    {
+      "out": "treatments/gum-treatment.webp",
+      "w": 1200,
+      "h": 900,
+      "id": "1553691158-91a7f9183156",
+      "page": "https://unsplash.com/photos/rCT928GIboM",
+      "author": "Superkitina"
+    },
+    {
+      "out": "treatments/wisdom-tooth-removal.webp",
+      "w": 1200,
+      "h": 900,
+      "id": "1588776814546-1ffcf47267a5",
+      "page": "https://unsplash.com/photos/v_2FRXEba94",
+      "author": "Jonathan Borba"
+    },
+    {
+      "out": "treatments/kids-dentistry.webp",
+      "w": 1200,
+      "h": 900,
+      "id": "1625834319124-345137437603",
+      "page": "https://unsplash.com/photos/rr0cuFV-0Mo",
+      "author": "Towfiqu barbhuiya"
+    },
+    {
+      "out": "treatments/dentures.webp",
+      "w": 1200,
+      "h": 900,
+      "id": "1530213709681-b7e537c923cc",
+      "page": "https://unsplash.com/photos/jQYofLnS0TI",
+      "author": "Nhia Moua"
+    },
+    {
+      "out": "clinic/tour-1.webp",
+      "w": 1400,
+      "h": 1050,
+      "id": "1704455306251-b4634215d98f",
+      "page": "https://unsplash.com/photos/Fdku_oMrDvk",
+      "author": "Kari Bjorn Photography"
+    },
+    {
+      "out": "clinic/tour-2.webp",
+      "w": 1200,
+      "h": 1500,
+      "id": "1643660527190-4f401370f788",
+      "page": "https://unsplash.com/photos/KRJwZrjuKpE",
+      "author": "Ozkan Guner"
+    },
+    {
+      "out": "clinic/tour-3.webp",
+      "w": 1200,
+      "h": 960,
+      "id": "1643660527072-47bd5735f721",
+      "page": "https://unsplash.com/photos/6E-3v5NZxMw",
+      "author": "Ozkan Guner"
+    },
+    {
+      "out": "clinic/tour-4.webp",
+      "w": 1200,
+      "h": 1200,
+      "id": "1598256989800-fe5f95da9787",
+      "page": "https://unsplash.com/photos/XJptUS8nbhs",
+      "author": "Atikah Akhtar"
+    },
+    {
+      "out": "clinic/tour-5.webp",
+      "w": 1200,
+      "h": 1200,
+      "id": "1722586663955-2f96a4c1f255",
+      "page": "https://unsplash.com/photos/MCSmR0mw1CU",
+      "author": "note thanun"
+    },
+    {
+      "out": "clinic/tour-6.webp",
+      "w": 1200,
+      "h": 1200,
+      "id": "1643916800611-1302e8d27c38",
+      "page": "https://unsplash.com/photos/YEx4RBK8Bdw",
+      "author": "Ozkan Guner"
+    },
+    {
+      "out": "technology/rvg.webp",
+      "w": 1200,
+      "h": 800,
+      "id": "1588776814546-1ffcf47267a5",
+      "page": "https://unsplash.com/photos/v_2FRXEba94",
+      "author": "Jonathan Borba",
+      "position": "left"
+    },
+    {
+      "out": "technology/scanner.webp",
+      "w": 1200,
+      "h": 800,
+      "id": "1644331844313-e7bd16bcc9d0",
+      "page": "https://unsplash.com/photos/1nJzcrGGktY",
+      "author": "Ozkan Guner"
+    },
+    {
+      "out": "technology/rotary.webp",
+      "w": 1200,
+      "h": 800,
+      "id": "1600721187850-c944924fd48a",
+      "page": "https://unsplash.com/photos/vnPSzar9Tng",
+      "author": "Blogging Guide"
+    },
+    {
+      "out": "technology/autoclave.webp",
+      "w": 1200,
+      "h": 800,
+      "id": "1728102197400-0648e058fddd",
+      "page": "https://unsplash.com/photos/B7QPNXOrpwA",
+      "author": "syahmi syahir"
+    },
+    {
+      "out": "technology/laser.webp",
+      "w": 1200,
+      "h": 800,
+      "id": "1722586663860-a0a372da5c57",
+      "page": "https://unsplash.com/photos/FJjeF9uFod8",
+      "author": "note thanun"
+    },
+    {
+      "out": "technology/microscope.webp",
+      "w": 1200,
+      "h": 800,
+      "id": "1643916800611-1302e8d27c38",
+      "page": "https://unsplash.com/photos/YEx4RBK8Bdw",
+      "author": "Ozkan Guner",
+      "position": "bottom"
+    },
+    {
+      "out": "education/brushing.webp",
+      "w": 1600,
+      "h": 900,
+      "id": "1607613009820-a29f7bb81c04",
+      "page": "https://unsplash.com/photos/cADflhZzgyo",
+      "author": "The Humble Co.",
+      "position": "centre"
+    },
+    {
+      "out": "education/when-to-visit.webp",
+      "w": 1600,
+      "h": 900,
+      "id": "1722586663955-2f96a4c1f255",
+      "page": "https://unsplash.com/photos/MCSmR0mw1CU",
+      "author": "note thanun"
+    },
+    {
+      "out": "education/braces-vs-aligners.webp",
+      "w": 1600,
+      "h": 900,
+      "id": "1651180352574-669683817463",
+      "page": "https://unsplash.com/photos/VuN-RYI4XU4",
+      "author": "Aurela Redenica"
+    },
+    {
+      "out": "education/implant-care.webp",
+      "w": 1600,
+      "h": 900,
+      "id": "1562330743-fbc6ef07ca78",
+      "page": "https://unsplash.com/photos/VxVO1zrY5F8",
+      "author": "Quang Tri NGUYEN"
+    }
+  ]
+}
