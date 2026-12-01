@@ -176,7 +176,7 @@ function AppointmentForm() {
               {branches.map((b) => (
                 <label
                   key={b.id}
-                  className={`flex min-h-[52px] cursor-pointer items-center gap-3 rounded-md border px-4 py-3 transition-colors ${values.branch === b.id ? 'border-primary bg-mint/40' : 'border-[#b9b2a6] bg-surface'}`}
+                  className={`flex min-h-[52px] cursor-pointer items-center gap-3 rounded-md border px-4 py-3 transition-colors ${values.branch === b.id ? 'border-primary bg-mint/40' : 'border-field bg-bg'}`}
                 >
                   <input type="radio" name="branch" value={b.id} checked={values.branch === b.id} onChange={set('branch')} className="size-5 accent-[var(--c-primary)]" />
                   <span>

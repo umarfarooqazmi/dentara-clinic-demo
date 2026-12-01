@@ -15,7 +15,7 @@ export function Logo({ light }: { light?: boolean }) {
   if (brand.logo) return <img src={brand.logo} alt={brand.fullName} className="h-9 w-auto" />
   return (
     <span className={`flex items-baseline gap-2 ${light ? 'text-on-primary' : 'text-ink'}`}>
-      <span className="font-display text-[1.75rem] leading-none tracking-[0.04em]">{brand.name}</span>
+      <span className="font-display text-[1.55rem] leading-none tracking-[0.06em]">{brand.name}</span>
       <span className={`hidden text-[0.68rem] font-semibold tracking-[0.2em] uppercase sm:inline lg:hidden xl:inline ${light ? 'opacity-75' : 'text-primary'}`}>
         {brand.descriptor}
       </span>

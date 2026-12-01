@@ -37,25 +37,37 @@ export const siteConfig = {
   /*  THEME — colours become CSS variables; fonts are self-hosted        */
   /* ------------------------------------------------------------------ */
   theme: {
+    /* Clinical palette (default). The original warm "Porcelain / Sage /
+     * Clay" palette is kept below in `altPalettes.warm` — copy it here to use it. */
     colors: {
-      background: '#F4F1EC', // Porcelain
-      surface: '#FBFAF7', // Lifted card surface
-      ink: '#1D2528', // Ink (text)
-      muted: '#55605F', // Secondary text (AA on porcelain)
-      line: '#DCD6CC', // Hairlines & borders
-      primary: '#2F5D57', // Deep Sage
-      primaryDark: '#244943',
-      mint: '#CFE3DC', // Soft Mint (sparing)
-      accent: '#C27B5C', // Clay (CTAs, sparing)
-      accentDark: '#A9654A',
-      onPrimary: '#F4F1EC',
+      background: '#FFFFFF', // Clean white
+      surface: '#F2F7F9', // Cool tinted panels & cards
+      ink: '#0F2A3A', // Deep navy (text)
+      muted: '#4A6170', // Secondary text (AA on white)
+      line: '#DCE7EC', // Hairlines & borders
+      field: '#B5C6CF', // Form field borders
+      primary: '#0E7C86', // Dental teal
+      primaryDark: '#0A5F67',
+      mint: '#DDF1F2', // Soft aqua tint (sections, chips)
+      accent: '#1668B3', // Fresh clinical blue (CTAs)
+      accentDark: '#0F5596',
+      onPrimary: '#FFFFFF',
+      footer: '#0B2533', // Footer / dark panels
+    },
+    altPalettes: {
+      warm: {
+        background: '#F4F1EC', surface: '#FBFAF7', ink: '#1D2528', muted: '#55605F', line: '#DCD6CC',
+        field: '#B9B2A6', primary: '#2F5D57', primaryDark: '#244943', mint: '#CFE3DC', accent: '#A9654A',
+        accentDark: '#8F5139', onPrimary: '#F4F1EC', footer: '#1D2528',
+      },
     },
     /**
-     * 'instrument-manrope' — Instrument Serif + Manrope (default, editorial)
+     * 'jakarta-inter'      — Plus Jakarta Sans + Inter (default, clean clinical)
+     * 'instrument-manrope' — Instrument Serif + Manrope (editorial)
      * 'fraunces-inter'     — Fraunces + Inter
      * 'dmserif-dmsans'     — DM Serif Display + DM Sans
      */
-    fontPairing: 'instrument-manrope' as FontPairing,
+    fontPairing: 'jakarta-inter' as FontPairing,
   },
 
   /* ------------------------------------------------------------------ */

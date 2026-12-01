@@ -20,7 +20,7 @@ const P = pages.home
 function Hero() {
   const main = mainBranch()
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden bg-gradient-to-b from-mint/40 via-bg to-bg">
       <div className="container-x grid gap-12 pt-10 pb-16 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24">
         <Reveal className="flex flex-col justify-center lg:col-span-7 lg:pr-6">
           <p className="t-eyebrow mb-6">{hero.eyebrow}</p>
@@ -39,6 +39,7 @@ function Hero() {
         </Reveal>
 
         <Reveal delay={0.15} className="relative lg:col-span-5">
+          <div aria-hidden="true" className="absolute -inset-3 translate-x-4 translate-y-4 rounded-[1.25rem] bg-primary/15 md:-inset-4 md:translate-x-6 md:translate-y-6" />
           <Img src={hero.image} alt={hero.imageAlt} ratio="4/5" eager sizes="(min-width:1024px) 40vw, 100vw" className="max-lg:aspect-[4/3]!" />
           <div className="absolute -bottom-6 -left-4 hidden w-[42%] border-[6px] border-bg sm:block lg:-left-16">
             <Img src={hero.secondaryImage} alt={hero.secondaryImageAlt} ratio="1/1" eager />

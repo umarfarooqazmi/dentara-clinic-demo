@@ -6,20 +6,26 @@
  * below match the config so there is no colour flash on load.
  * --------------------------------------------------------------- */
 :root {
-  --c-background: #f4f1ec;
-  --c-surface: #fbfaf7;
-  --c-ink: #1d2528;
-  --c-muted: #55605f;
-  --c-line: #dcd6cc;
-  --c-primary: #2f5d57;
-  --c-primary-dark: #244943;
-  --c-mint: #cfe3dc;
-  --c-accent: #c27b5c;
-  --c-accent-dark: #a9654a;
-  --c-on-primary: #f4f1ec;
-  --f-display: 'Instrument Serif', Georgia, serif;
-  --f-body: 'Manrope Variable', system-ui, sans-serif;
-  --display-scale: 1.08;
+  --c-background: #ffffff;
+  --c-surface: #f2f7f9;
+  --c-ink: #0f2a3a;
+  --c-muted: #4a6170;
+  --c-line: #dce7ec;
+  --c-field: #b5c6cf;
+  --c-primary: #0e7c86;
+  --c-primary-dark: #0a5f67;
+  --c-mint: #ddf1f2;
+  --c-accent: #1668b3;
+  --c-accent-dark: #0f5596;
+  --c-on-primary: #ffffff;
+  --c-footer: #0b2533;
+  --f-display: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --f-body: 'Inter Variable', system-ui, sans-serif;
+  --display-scale: 0.86;
+  --heading-weight: 700;
+  --display-weight: 600;
+  --em-style: normal;
+  --heading-tracking: -0.018em;
   --action-bar-h: 68px;
   --nav-h: 76px;
 }
@@ -36,6 +42,9 @@
   --color-accent: var(--c-accent);
   --color-accent-dark: var(--c-accent-dark);
   --color-on-primary: var(--c-on-primary);
+  --color-field: var(--c-field);
+  --color-footer: var(--c-footer);
+  --radius-md: 0.75rem;
   --font-display: var(--f-display);
   --font-sans: var(--f-body);
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
@@ -61,8 +70,8 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--f-display);
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-weight: var(--heading-weight);
+    letter-spacing: var(--heading-tracking);
     line-height: 1.08;
     text-wrap: balance;
   }
@@ -83,16 +92,20 @@
 }
 
 @layer components {
+  .font-display {
+    font-weight: var(--display-weight);
+    letter-spacing: var(--heading-tracking);
+  }
   /* Display type scale — fluid, editorial */
   .t-display {
     font-size: calc(clamp(2.75rem, 1.6rem + 5.2vw, 5.75rem) * var(--display-scale));
-    line-height: 0.98;
-    letter-spacing: -0.02em;
+    line-height: 1.02;
+    letter-spacing: calc(var(--heading-tracking) - 0.004em);
   }
   .t-h1 {
     font-size: calc(clamp(2.5rem, 1.7rem + 3.6vw, 4.5rem) * var(--display-scale));
-    line-height: 1.02;
-    letter-spacing: -0.015em;
+    line-height: 1.06;
+    letter-spacing: var(--heading-tracking);
   }
   .t-h2 {
     font-size: calc(clamp(2rem, 1.45rem + 2.4vw, 3.25rem) * var(--display-scale));
@@ -116,7 +129,7 @@
     color: var(--c-muted);
   }
   .em {
-    font-style: italic;
+    font-style: var(--em-style);
     color: var(--c-primary);
   }
 
@@ -158,8 +171,8 @@
     white-space: nowrap;
   }
   .btn:active { transform: translateY(1px); }
-  .btn-accent { background: var(--c-accent-dark); color: #fff; }
-  .btn-accent:hover { background: #8f5139; }
+  .btn-accent { background: var(--c-accent); color: #fff; box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--c-accent) 70%, transparent); }
+  .btn-accent:hover { background: var(--c-accent-dark); }
   .btn-primary { background: var(--c-primary); color: var(--c-on-primary); }
   .btn-primary:hover { background: var(--c-primary-dark); }
   .btn-outline { border: 1px solid color-mix(in srgb, var(--c-ink) 28%, transparent); color: var(--c-ink); }
@@ -192,7 +205,7 @@
   .frame {
     position: relative;
     overflow: hidden;
-    border-radius: 6px;
+    border-radius: var(--radius-md);
     background: color-mix(in srgb, var(--c-mint) 45%, var(--c-background));
   }
   .frame img {
@@ -209,7 +222,7 @@
   .card {
     background: var(--c-surface);
     border: 1px solid var(--c-line);
-    border-radius: 6px;
+    border-radius: var(--radius-md);
   }
 
   /* Forms */
@@ -218,9 +231,9 @@
     width: 100%;
     min-height: 52px;
     padding: 0.75rem 0.95rem;
-    border: 1px solid #b9b2a6;
-    border-radius: 6px;
-    background: var(--c-surface);
+    border: 1px solid var(--c-field);
+    border-radius: var(--radius-md);
+    background: var(--c-background);
     color: var(--c-ink);
     font-size: 1rem;
     transition: border-color 0.25s, box-shadow 0.25s;
@@ -229,7 +242,7 @@
   .field[aria-invalid='true'] { border-color: #a23b2a; }
   select.field {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%231D2528' stroke-width='1.6' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230F2A3A' stroke-width='1.6' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.9rem center;
     padding-right: 2.5rem;

@@ -21,7 +21,7 @@ export interface NavLinkItem {
   feature?: FeatureKey
 }
 
-export type FontPairing = 'instrument-manrope' | 'fraunces-inter' | 'dmserif-dmsans'
+export type FontPairing = 'jakarta-inter' | 'instrument-manrope' | 'fraunces-inter' | 'dmserif-dmsans'
 
 export type TreatmentCategory =
   | 'general'

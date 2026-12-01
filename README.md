@@ -114,7 +114,10 @@ should have `isMain: true`.
 URL-encoded.
 
 **Change colours / fonts** — `theme.colors` (become CSS variables) and `theme.fontPairing`:
-`'instrument-manrope'` (default), `'fraunces-inter'` or `'dmserif-dmsans'`.
+`'jakarta-inter'` (default, clean clinical sans), `'instrument-manrope'`, `'fraunces-inter'`
+or `'dmserif-dmsans'` (editorial serifs). The default palette is clinical white / navy /
+dental teal / blue; a warm alternative is kept in `theme.altPalettes.warm` — copy its
+values into `theme.colors` to use it.
 
 **Replace an image** — overwrite the file with the same name in `public/images/...`
 (WebP, similar aspect ratio). A missing image shows a labelled neutral placeholder rather
